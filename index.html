@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>日常整理所｜個人生活管理</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">✳</span> 日常整理所</a>
+      <button id="theme" class="theme" type="button" aria-pressed="false"><span aria-hidden="true">◐</span> 深色模式</button>
+    </div>
+  </header>
+
+  <main class="shell dashboard">
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-label">
+        <p class="eyebrow"><span></span> 個人生活管理</p>
+        <h1 id="heading">生活儀表板</h1>
+      </div>
+      <div class="clock">
+        <time id="date"></time>
+        <time id="clock"></time>
+      </div>
+    </section>
+
+    <section class="overview" aria-label="待辦統計">
+      <dl class="metrics">
+        <div class="metric"><dt>待辦總數</dt><dd id="total">0</dd></div>
+        <div class="metric"><dt>已完成</dt><dd id="completed">0</dd></div>
+        <div class="metric"><dt>完成率</dt><dd id="rate">0%</dd></div>
+      </dl>
+      <div class="progress-panel">
+        <label for="progress">完成進度</label>
+        <progress id="progress" max="100" value="0">0%</progress>
+      </div>
+    </section>
+
+    <section class="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">待辦事項</h2>
+      <form id="add-form">
+        <label class="sr-only" for="new-task">新增待辦內容</label>
+        <input id="new-task" name="task" type="text" maxlength="200" placeholder="輸入新的待辦事項…" autocomplete="off" required>
+        <button class="primary" type="submit"><span aria-hidden="true">＋</span> 新增事項</button>
+      </form>
+      <p id="storage-warning" class="warning" role="status" hidden>瀏覽器目前無法讀取或儲存資料。重新整理後，可能會失去這次的變更。</p>
+      <p id="status" class="sr-only" role="status"></p>
+      <p id="empty" class="empty">目前沒有待辦事項。新增一項，開始安排你的日常。</p>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+    <noscript><p>請啟用 JavaScript 以使用時鐘與待辦清單。</p></noscript>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <div class="task-view">
+        <label class="task-label"><input type="checkbox"><span class="task-text"></span></label>
+        <div class="actions">
+          <button class="edit" type="button">編輯</button>
+          <button class="delete" type="button">刪除</button>
+        </div>
+      </div>
+      <form class="edit-form" hidden>
+        <input type="text" aria-label="編輯待辦內容" maxlength="200" required>
+        <div class="actions">
+          <button class="primary" type="submit">儲存</button>
+          <button class="cancel" type="button">取消</button>
+        </div>
+      </form>
+    </li>
+  </template>
+</body>
+</html>
